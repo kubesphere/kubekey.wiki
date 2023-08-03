@@ -230,7 +230,7 @@ spec:
         certsPath: "/etc/docker/certs.d/dockerhub.kubekey.local" # Use certificates at path (*.crt, *.cert, *.key) to connect to the registry.
   addons: [] # You can install cloud-native addons (Chart or YAML) by using this field.
 ```
-## 命令详解
+## 命令清单
 以下为 KubeKey 所支持的命令列表，详细使用方法可点击连接查看。
 | 命令 | 描述 |
 | - | - |
