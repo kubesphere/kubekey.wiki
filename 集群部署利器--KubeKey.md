@@ -236,17 +236,20 @@ spec:
 | - | - |
 | [kk add nodes](./kk-add.md) | 为集群添加节点 |
 | [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
-| [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
-| [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
-| [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
-| [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
-| [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
-| [kk certs](./kk-certs.md) | 集群证书管理 |
-| [kk completion](./kk-completion.md) | 生成命令自动补全脚本 |
-| [kk create](./kk-create.md) | 创建集群、配置文件、离线安装包制作清单 |
-| [kk delete](./kk-delete.md) | 删除节点或集群 |
-| [kk init](./kk-init.md) | 初始化安装环境（依赖、镜像仓库） |
-| [kk plugin](./kk-plugin.md) | 扩展插件管理 |
-| [kk upgrade](./kk-upgrade.md) | 集群版本升级 |
+| [kk artifact images push](./kk-artifact.md)| 离线安装包管理和制作 |
+| [kk artifact import](./kk-artifact.md)| 离线安装包管理和制作 |
+| [kk certs check-expiration](./kk-artifact.md)| 离线安装包管理和制作 |
+| [kk certs renew](./kk-artifact.md)| 离线安装包管理和制作 |
+| [kk create cluster](./kk-artifact.md)| 离线安装包管理和制作 |
+| [kk create config](./kk-certs.md) | 集群证书管理 |
+| [kk create manifest](./kk-completion.md) | 生成命令自动补全脚本 |
+| [kk alpha create phase](./kk-create.md) | 创建集群、配置文件、离线安装包制作清单 |
+| [kk cri migrate](./kk-delete.md) | 删除节点或集群 |
+| [kk delete cluster](./kk-init.md) | 初始化安装环境（依赖、镜像仓库） |
+| [kk delete node](./kk-plugin.md) | 扩展插件管理 |
+| [kk init os](./kk-upgrade.md) | 集群版本升级 |
+| [kk init registry](./kk-version.md) | 版本信息展示 |
+| [kk plugin list](./kk-version.md) | 版本信息展示 |
+| [kk alpha upgade phase](./kk-version.md) | 版本信息展示 |
+| [kk upgade](./kk-version.md) | 版本信息展示 |
 | [kk version](./kk-version.md) | 版本信息展示 |
-
