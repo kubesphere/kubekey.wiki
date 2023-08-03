@@ -26,11 +26,13 @@ KubeKey 是由 KubeSphere 社区开源的一款高效、灵活、可扩展且功
 
 ## 计划功能（RoadMap）
 ### *v3.1*
+> 2023 Q3
 * 支持单独升级 etcd 版本 
 * 升级迁移 kubeadm 配置版本，支持 kubernetes v1.27+
 * 支持使用 cri-docker 作为容器运行时
 * 支持 CRI 容器运行时迁移（如 docker -> containerd）
-### *v3.2*
+### *v3.2*  
+> 2024 Q1
 * 支持 agent 模式覆盖集群运行中自动化运维（如配置文件变更、服务重启等运维操作）
 
 
