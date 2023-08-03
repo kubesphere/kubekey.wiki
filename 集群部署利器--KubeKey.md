@@ -235,21 +235,21 @@ spec:
 | 命令 | 描述 |
 | - | - |
 | [kk add nodes](./kk-add.md) | 为集群添加节点 |
-| [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
-| [kk artifact images push](./kk-artifact.md)| 离线安装包管理和制作 |
-| [kk artifact import](./kk-artifact.md)| 离线安装包管理和制作 |
-| [kk certs check-expiration](./kk-artifact.md)| 离线安装包管理和制作 |
-| [kk certs renew](./kk-artifact.md)| 离线安装包管理和制作 |
-| [kk create cluster](./kk-artifact.md)| 离线安装包管理和制作 |
-| [kk create config](./kk-certs.md) | 集群证书管理 |
-| [kk create manifest](./kk-completion.md) | 生成命令自动补全脚本 |
-| [kk alpha create phase](./kk-create.md) | 创建集群、配置文件、离线安装包制作清单 |
-| [kk cri migrate](./kk-delete.md) | 删除节点或集群 |
-| [kk delete cluster](./kk-init.md) | 初始化安装环境（依赖、镜像仓库） |
-| [kk delete node](./kk-plugin.md) | 扩展插件管理 |
-| [kk init os](./kk-upgrade.md) | 集群版本升级 |
-| [kk init registry](./kk-version.md) | 版本信息展示 |
-| [kk plugin list](./kk-version.md) | 版本信息展示 |
-| [kk alpha upgade phase](./kk-version.md) | 版本信息展示 |
-| [kk upgade](./kk-version.md) | 版本信息展示 |
+| [kk artifact export](./kk-artifact.md)| 根据集群清单制作并导出离线安装包 |
+| [kk artifact images push](./kk-artifact.md)| 将离线安装包中镜像推送至指定仓库 |
+| [kk artifact import](./kk-artifact.md)| 导入（解压）离线安装包 |
+| [kk certs check-expiration](./kk-artifact.md)| 检查集群证书有效期 |
+| [kk certs renew](./kk-artifact.md)| 更新集群证书 |
+| [kk create cluster](./kk-artifact.md)| 创建集群 |
+| [kk create config](./kk-certs.md) | 创建集群配置文件 |
+| [kk create manifest](./kk-completion.md) | 生成集群清单（组件及镜像列表） |
+| [kk alpha create phase](./kk-create.md) | 分阶段创建集群 |
+| [kk cri migrate](./kk-delete.md) | 变更集群节点cri容器运行时 （试验） |
+| [kk delete cluster](./kk-init.md) | 删除集群 |
+| [kk delete node](./kk-plugin.md) | 删除集群节点 |
+| [kk init os](./kk-upgrade.md) | 为集群节点安装操作系统依赖 |
+| [kk init registry](./kk-version.md) | 创建镜像仓库 |
+| [kk plugin list](./kk-version.md) | 列出kubekey插件 |
+| [kk alpha upgade phase](./kk-version.md) | 分阶段升级集群版本 |
+| [kk upgade](./kk-version.md) | 升级集群版本 |
 | [kk version](./kk-version.md) | 版本信息展示 |
