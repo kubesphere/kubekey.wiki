@@ -23,6 +23,16 @@ KubeKey 是由 KubeSphere 社区开源的一款高效、灵活、可扩展且功
 * 支持自定义制作离线安装包
 * 支持插件扩展
 
+## 计划功能（RoadMap）
+### *v3.1*
+* 支持单独升级 etcd 版本 
+* 升级迁移kubeadm配置版本，支持kubernetes v1.27+
+* 支持使用 cri-docker 作为容器运行时
+* 支持 CRI 容器运行时迁移（如 docker -> containerd）
+### *v3.2*
+* 支持 agent 模式覆盖集群运行中自动化运维（如配置文件变更、服务重启等运维操作）
+
+
 # 技术原理
 KubeKey 采用 ssh 实现多节点任务分发与配置，在此之上抽象出 Action、Task、Module、Pipeline 这四类对象，从而实现一个基于Go语言的多节点任务编排框架，可自由实现任务定义、任务编排以及任务管理等。KubeKey 中所包含的功能，均基于该核心的任务编排框架实现。用户也可以根据自定义需求利用该任务编排框架自有扩展kubekey或开发自己的定制化项目。
 
@@ -253,3 +263,59 @@ spec:
 | [kk alpha upgade phase](https://github.com/kubesphere/kubekey/blob/master/docs/commands/kk-upgrade-phase.md) | 分阶段升级集群版本 |
 | [kk upgade](https://github.com/kubesphere/kubekey/blob/master/docs/commands/kk-upgrade.md) | 升级集群版本 |
 | [kk version](https://github.com/kubesphere/kubekey/blob/master/docs/commands/kk-version.md) | 版本信息展示 |
+
+## 常用运维信息
+KubeKey 使用 kubeadm 进行集群生命周期管理，因此集群部署目录、组件启动方式与kubeadm管理集群一致。
+
+### 常用运维命令
+
+查看 kubelet 运行日志: `journalctl -f -u kubelet`
+
+查看 etcd 运行日志: `journalctl -f -u etcd` 
+
+重启 etcd: `systemctl restart etcd`
+
+重启 docker: `systemctl restart docker`
+
+重启 kubelet: `systemctl restart kubelet`
+
+重启 kube-apiserver: `docker ps -af name=k8s_kube-apiserver* -q | xargs --no-run-if-empty docker rm -f`
+
+重启 kube-scheduler: `docker ps -af name=k8s_kube-scheduler* -q | xargs --no-run-if-empty docker rm -f`
+
+重启 kube-controller-manager: `docker ps -af name=k8s_kube-controller-manager* -q | xargs --no-run-if-empty docker rm -f`
+
+### 关键目录
+
+组件二进制运行目录: `/usr/local/bin`   (kubelet / kubeadm / kubectl / helm / etcd)
+
+组件 systemd 配置目录: `/etc/systemd/system`   (kubelet / docker / etcd)
+
+cni 配置目录: `/etc/cni/net.d` 
+
+cni 二进制文件目录: `/opt/cni/bin`
+
+etcd 配置文件： `/etc/etcd.env`
+
+etcd 证书目录:  `/etc/ssl/etcd/ssl`
+
+etcd 数据目录: `/var/lib/etcd`
+
+etcd 备份目录: `/var/backups/kube_etcd`
+
+docker 运行配置文件: `/etc/docker/daemon.json`
+
+docker 数据目录: `/var/lib/docker`
+
+kubelet 数据目录: `/var/lib/kubelet`
+
+kubelet 配置文件: `/var/lib/kubelet/config.yaml`  `/var/lib/kubelet/kubeadm-flags.env` 
+
+kubernetes 证书目录: `/etc/kubernets/pki`
+
+static Pod 目录: `/etc/kubernets/manifests`
+
+
+
+
+
