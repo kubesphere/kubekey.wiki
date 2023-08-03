@@ -1,7 +1,7 @@
 # 简介
 KubeKey 是由 KubeSphere 社区开源的一款高效、灵活、可扩展且功能丰富的 Kubernetes 集群部署及管理工具。
 
-> KubeKey 通过了 [CNCF kubernetes 一致性认证](https://www.cncf.io/certification/software-conformance/)。
+> KubeKey 已通过 [CNCF kubernetes 一致性认证](https://www.cncf.io/certification/software-conformance/)。
 
 # 功能清单
 ## 集群生命周期管理
@@ -26,7 +26,7 @@ KubeKey 是由 KubeSphere 社区开源的一款高效、灵活、可扩展且功
 ## 计划功能（RoadMap）
 ### *v3.1*
 * 支持单独升级 etcd 版本 
-* 升级迁移kubeadm配置版本，支持kubernetes v1.27+
+* 升级迁移 kubeadm 配置版本，支持 kubernetes v1.27+
 * 支持使用 cri-docker 作为容器运行时
 * 支持 CRI 容器运行时迁移（如 docker -> containerd）
 ### *v3.2*
