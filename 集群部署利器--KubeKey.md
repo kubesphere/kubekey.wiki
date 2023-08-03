@@ -231,11 +231,16 @@ spec:
   addons: [] # You can install cloud-native addons (Chart or YAML) by using this field.
 ```
 ## 命令详解
-
+以下为 KubeKey 所支持的命令列表，详细使用方法可点击连接查看。
 | 命令 | 描述 |
 | - | - |
-| [kk add](./kk-add.md) | 为集群添加节点 |
-| [kk artifact](./kk-artifact.md)| 离线安装包管理和制作 |
+| [kk add nodes](./kk-add.md) | 为集群添加节点 |
+| [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
+| [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
+| [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
+| [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
+| [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
+| [kk artifact export](./kk-artifact.md)| 离线安装包管理和制作 |
 | [kk certs](./kk-certs.md) | 集群证书管理 |
 | [kk completion](./kk-completion.md) | 生成命令自动补全脚本 |
 | [kk create](./kk-create.md) | 创建集群、配置文件、离线安装包制作清单 |
@@ -245,13 +250,3 @@ spec:
 | [kk upgrade](./kk-upgrade.md) | 集群版本升级 |
 | [kk version](./kk-version.md) | 版本信息展示 |
 
-### kk-add
-### kk-artifact
-### kk-certs
-### kk-completion
-### kk-create
-### kk-delete
-### kk-init
-### kk-plugin
-### kk-upgrade
-### kk-version
