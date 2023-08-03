@@ -47,7 +47,7 @@ KubeKey 采用 ssh 实现多节点任务分发与配置，在此之上抽象出 
 # 使用
 KubeKey 支持 命令行 以及  operator（基于 cluster-api） 两种使用方法。
 
-cluster-api 是Kubernetes社区发起，利用 Kubernetes 对象来创建和管理集群及基础设施的开源项目及标准。其中包含以下组成部分：
+cluster-api 是 Kubernetes 社区发起，利用 Kubernetes 对象来创建和管理集群及基础设施的开源项目及标准。其中包含以下组成部分：
 * Cluster API Provider：提供特定类型基础设施的实现，如AWS、Azure、GCP等。KubeKey 为 cluster 开发贡献了基于 ssh 的 Provider。
 * Bootstrap Provider：用于创建和管理Kubernetes集群节点的引导程序。
 * Control Plane Provider：用于创建和管理Kubernetes控制平面节点的提供程序。
@@ -266,7 +266,7 @@ spec:
 | [kk version](https://github.com/kubesphere/kubekey/blob/master/docs/commands/kk-version.md) | 版本信息展示 |
 
 ## 常用运维信息
-KubeKey 使用 kubeadm 进行集群生命周期管理，因此集群部署目录、组件启动方式与kubeadm管理集群一致。
+KubeKey 使用 kubeadm 进行集群生命周期管理，因此集群部署目录、组件启动方式与 kubeadm 管理集群一致。
 
 ### 常用运维命令
 
