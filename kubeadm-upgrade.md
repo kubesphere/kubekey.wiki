@@ -1,14 +1,15 @@
-kubeadm upgrade 执行过程详解
+## kubeadm upgrade 执行过程详解
 kubeadm upgrade 是 Kubernetes 集群升级的核心工具，它通过一系列精心设计的步骤，确保集群能够安全、平滑地升级到新版本，同时最大限度地减少对运行中工作负载的影响。
 
-kubeadm upgrade 的命令体系
+## kubeadm upgrade 的命令体系
 
-Copy
+```
 kubeadm upgrade plan                 检查可用升级版本并生成升级计划
 kubeadm upgrade apply               在第一个控制平面节点执行升级
 kubeadm upgrade node                升级其他控制平面节点和工作节点
 kubeadm upgrade diff                显示升级后的配置变化
-kubeadm upgrade plan - 升级规划阶段
+
+## kubeadm upgrade plan - 升级规划阶段
 这是升级的第一步，提供详细的升级信息和建议：
 
 1. 集群状态检查
@@ -44,7 +45,8 @@ API 变更检查：
 
 显示需要更新的配置项
 提醒可能影响集群行为的变更
-kubeadm upgrade apply - 控制平面升级执行
+
+## kubeadm upgrade apply - 控制平面升级执行
 这是在第一个控制平面节点上执行的核心升级过程：
 
 Phase 1: Preflight（预检查阶段）
@@ -67,12 +69,14 @@ Phase 2: Control Plane Upgrade（控制平面升级阶段）
 配置备份：
 
 
-Copy
+```
 备份位置：/etc/kubernetes/tmp/kubeadm-backup-*
 备份内容：
 - 所有静态 Pod 清单
 - kubeadm 配置
 - 证书文件（如果需要）
+```
+
 kubeadm 配置更新：
 
 读取当前 ClusterConfiguration
@@ -180,7 +184,7 @@ Phase 2: kubelet 配置更新
 应用新的特性门控
 注意：工作节点的 kubelet 和容器运行时需要手动升级
 
-升级过程的关键机制
+## 升级过程的关键机制
 1. 版本偏差策略（Version Skew Policy）
 支持的版本偏差：
 
