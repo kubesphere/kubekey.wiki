@@ -1,12 +1,10 @@
-kubeadm join 执行过程详解
+# kubeadm join 执行过程详解
 kubeadm join 用于将节点加入到已存在的 Kubernetes 集群中。它支持添加工作节点和控制平面节点，通过一系列精心设计的步骤确保节点能够安全、正确地加入集群。
 
-kubeadm join 的 Phase 概览
+# kubeadm join 的 Phase 概览
 通过 kubeadm join phase 命令可以看到所有的执行阶段：
 
-ebnf
-
-Copy
+```
 preflight                    运行加入前的检查
 control-plane-prepare        准备作为控制平面节点加入的机器
   download-certs             从 kubeadm-certs Secret 下载证书
@@ -18,10 +16,11 @@ control-plane-join           将节点加入为控制平面实例
   etcd                       将节点添加为 etcd 成员
   update-status              更新 etcd 本地成员的状态
   mark-control-plane         标记节点为控制平面节点
-工作节点加入流程
+```
+# 工作节点加入流程
 当执行普通的 kubeadm join 命令（不带 --control-plane 标志）时，会执行以下步骤：
 
-1. Preflight（预检查阶段）
+## 1. Preflight（预检查阶段）
 这个阶段验证节点是否满足加入集群的条件：
 
 系统基础检查：
@@ -44,7 +43,7 @@ Token 验证：
 
 验证提供的 bootstrap token 格式是否正确
 如果提供了 discovery-token-ca-cert-hash，验证其格式
-2. Discovery（发现阶段）
+## 2. Discovery（发现阶段）
 这个阶段负责安全地发现和验证集群信息：
 
 Token 发现机制：
@@ -60,7 +59,7 @@ TLS Bootstrap：
 
 建立与 API Server 的安全连接
 验证服务器证书的有效性
-3. TLS Bootstrap（TLS 引导阶段）
+## 3. TLS Bootstrap（TLS 引导阶段）
 建立节点与集群的安全通信：
 
 Bootstrap 认证：
@@ -73,7 +72,7 @@ CSR 包含节点的标识信息（主机名、IP 地址等）
 Controller Manager 的 csrapproving controller 自动批准符合条件的 CSR
 获取签发的 kubelet 客户端证书
 保存证书到本地文件系统
-4. Kubelet-start（Kubelet 启动阶段）
+## 4. Kubelet-start（Kubelet 启动阶段）
 配置并启动 kubelet 服务：
 
 配置下载：
@@ -90,11 +89,11 @@ Controller Manager 的 csrapproving controller 自动批准符合条件的 CSR
 通过 systemd 启动 kubelet 服务
 设置 kubelet 开机自启动
 等待 kubelet 成功启动并建立与 API Server 的连接
-控制平面节点加入流程
+# 控制平面节点加入流程
 当使用 --control-plane 标志时，会执行额外的步骤将节点配置为控制平面：
 
-1. Control-plane-prepare（控制平面准备阶段）
-Download-certs（证书下载子阶段）
+## 1. Control-plane-prepare（控制平面准备阶段）
+### Download-certs（证书下载子阶段）
 证书获取：
 
 使用提供的证书密钥从 kubeadm-certs Secret 下载加密的证书
@@ -132,7 +131,7 @@ Control-plane（控制平面组件子阶段）
 
 kubelet 检测到静态 Pod 清单并启动容器
 等待所有控制平面组件健康检查通过
-2. Control-plane-join（控制平面加入阶段）
+## 2. Control-plane-join（控制平面加入阶段）
 Etcd（etcd 加入子阶段）
 成员添加：
 
