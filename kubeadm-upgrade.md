@@ -8,7 +8,7 @@ kubeadm upgrade plan                 检查可用升级版本并生成升级计�
 kubeadm upgrade apply               在第一个控制平面节点执行升级
 kubeadm upgrade node                升级其他控制平面节点和工作节点
 kubeadm upgrade diff                显示升级后的配置变化
-
+```
 ## kubeadm upgrade plan - 升级规划阶段
 这是升级的第一步，提供详细的升级信息和建议：
 
