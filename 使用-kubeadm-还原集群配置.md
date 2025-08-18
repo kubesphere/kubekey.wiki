@@ -42,7 +42,7 @@ networking:
 apiServer:
   extraArgs:
     bind-address: 0.0.0.0
-    feature-gates: TTLAfterFinished=true,RotateKubeletServerCertificate=true
+    feature-gates: RotateKubeletServerCertificate=true,TTLAfterFinished=true
   certSANs:
     - "kubernetes"
     - "kubernetes.default"
@@ -86,6 +86,44 @@ localAPIEndpoint:
 nodeRegistration:
   kubeletExtraArgs:
     cgroup-driver: systemd
+---
+apiVersion: kubeproxy.config.k8s.io/v1alpha1
+kind: KubeProxyConfiguration
+clusterCIDR: 10.233.64.0/18
+iptables:
+    masqueradeAll: false
+    masqueradeBit: 14
+    minSyncPeriod: 0s
+    syncPeriod: 30s
+mode: ipvs
+---
+apiVersion: kubelet.config.k8s.io/v1beta1
+kind: KubeletConfiguration
+cgroupDriver: systemd
+clusterDNS:
+    - 169.254.25.10
+clusterDomain: cluster.local
+evictionHard:
+    memory.available: 5%
+    pid.available: 10%
+evictionMaxPodGracePeriod: 120
+evictionPressureTransitionPeriod: 30s
+evictionSoft:
+    memory.available: 10%
+evictionSoftGracePeriod:
+    memory.available: 2m
+featureGates:
+    RotateKubeletServerCertificate: true
+    TTLAfterFinished: true
+kubeReserved:
+    cpu: 200m
+    memory: 250Mi
+maxPods: 110
+podPidsLimit: 10000
+rotateCertificates: true
+systemReserved:
+    cpu: 200m
+    memory: 250Mi
 
 ```
 
